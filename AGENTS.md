@@ -76,10 +76,53 @@ A specification states: goal and context; testable acceptance criteria; explicit
 Full-process plans are persisted following the convention recorded in the project's root `AGENTS.md`. If none is recorded, before persisting the first plan, explain this default to the developer and ask whether to adopt it or change it (for example, a different folder):
 
 - `context/` at the project root: an agent-owned working folder, committed with the work it describes.
-- `context/PLAN-<title>.md`: one per agreed plan, with `<title>` in short kebab-case. It holds the agreed specification and plan: goal, acceptance criteria, constraints and validations, non-goals, open questions, and the implementation plan.
+- `context/PLAN-<title>.md`: one per agreed plan, with `<title>` in short kebab-case. It holds the agreed specification and plan, structured as described below.
+- `context/DECISIONS-<title>.md`: the archive for one plan; holds the history the PLAN must not carry (see "Archive" below).
 - `context/JOB-<title>.md`: created when implementation starts; the agent's control file. It holds the task list with each task's status, the current or last task worked on, the next step, and anything needed to resume in a fresh session. Update it at each milestone and before ending a session.
 
 Record the outcome under a "Working-file convention" heading in the project root `AGENTS.md` (creating the file if absent): either "default approved" or the developer's overrides. Once recorded, follow it and do not ask again.
+
+#### Who the PLAN is for
+
+`PLAN-<title>.md` is written for a **future agent that starts from zero**: it reads only the PLAN, then writes the task documentation and implements. Every line must help that agent act correctly. Anything that only explains how the current state was reached does not belong in the PLAN.
+
+#### What the PLAN contains
+
+Only the current state, in this order:
+
+1. Status, date, process level, and links to the task document and the decisions file.
+2. Goal: the expected flow, stated as the user sees it.
+3. Starting point: what already exists and is in use, and the existing rules this task changes.
+4. Facts needed to implement: current behavior with evidence (component, method, query), each stated once. Mark unverified points as hypotheses, together with the risk they carry.
+5. Closed decisions: one row per decision, stated as a rule, with no history.
+6. Testable acceptance criteria, each mapped to a check.
+7. Approach for each repository or component.
+8. Out of scope.
+9. Open questions: only the unanswered ones, each with options and a recommendation.
+10. Verification: real commands, environment pitfalls and test data rules.
+11. Risks.
+12. Commit milestones.
+13. Constraints for the task document, such as the audience and which references are forbidden.
+
+#### Keep it compact: rewrite, don't append
+
+- When a question is answered, **move it to "Closed decisions" as a rule** and delete it from the open questions. Do not leave struck-through text, "~~answered~~" markers, or inline answer trails.
+- When a decision replaces an earlier one, keep only the current one in the PLAN.
+- Remove what a decision made obsolete: old requirements, flows and options that are no longer planned, such as a status or branch that will not be implemented. These details only pollute the implementing agent's context.
+- Deduplicate: state each fact in one place and refer to it.
+- Keep evidence to what the implementation needs. Large data tables, counts and exploratory queries go to the archive.
+- When several decisions have changed, rewrite the whole PLAN; do not patch section by section. Commit the compacted version as its own `docs` commit.
+
+#### Archive: `DECISIONS-<title>.md`
+
+Superseded decisions, answered-question history, a dated timeline of decisions, verification snapshots and investigation data go to `DECISIONS-<title>.md`, next to the PLAN. Say at its top that the implementation does not need it. The PLAN links to it once and never depends on it.
+
+#### When to clarify first
+
+If the developer's answers raise new questions, such as an unclear term, a rule that conflicts with an existing decision, or a design choice the answer depends on, do two things before compacting:
+
+- record them in the PLAN as new open questions, with the evidence that raised them;
+- record the conflict explicitly. Never resolve it silently.
 
 ### Asking questions
 
