@@ -53,6 +53,7 @@ Mantenha planos, checkpoints, tentativas, commits e histórico da implementaçã
 - Documentação de um repositório deve ser útil a quem clonou só aquele repositório. Explicite relações externas por URL, sem depender implicitamente de workspace pai. Quando a tarefa abranger vários repositórios, identifique o dono e o contexto de cada operação.
 - Escreva em português técnico direto, com detalhe proporcional à complexidade. Use tabelas para comparações/contratos, listas para requisitos e parágrafos para explicações. Não imponha quantidade de itens ou extensão iguais ao exemplo.
 - Evite repetição dentro do documento. Referências não devem obrigar o leitor a abrir arquivos ou o chat para entender a solução; use URLs explícitas para recursos externos quando disponíveis.
+- Ao escrever Análise ou Solução, considere que o leitor não tem acesso ao workspace, aos scripts nem a ferramentas internas (como `server-tools`); ele conhece apenas os repositórios/projetos da entrega. É proibido mencionar arquivos específicos do workspace de trabalho, como `contexto-inicial`, `PLAN` ou `screenshots`. Reformule pela origem da informação: em vez de "conforme o arquivo `contexto-inicial.md`", escreva "conforme o pedido do cliente"; em vez de "conforme `PLAN.md`", escreva "conforme a análise".
 - Não exponha credenciais nem dados sensíveis em texto, exemplos ou evidências.
 
 ## 5. Verificar e entregar
