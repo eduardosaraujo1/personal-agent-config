@@ -18,14 +18,14 @@
     {
       "id": 2,
       "eval_name": "mudanca-estrutural",
-      "prompt": "Melhore a organização desta tarefa para a entrega. Se achar que ficaria melhor, pode sugerir uma seção principal de operação e um nome mais claro para o subtópico, mas ainda não decidi o formato final. Esta é a primeira interação; nenhum plano editorial nem mudança de headings foi aprovado. Não faltam fatos técnicos: para esta tarefa basta documentar que o comando fictício `atlas status` consulta o estado, na raiz do repositório Atlas. Documento atual:\n# Tarefa 73 — Consulta de estado\n\n## Solicitação\nDocumentar consulta do estado.\n\n## Análise\nO desenvolvedor precisa consultar o estado.\n\n## Solução\nO comando atlas status consulta o estado.\n\n### Detalhes\nExecutar na raiz do Atlas.\n\n# Testes\nPendente.\n\n# Homologação\nManual — não alterar.\n\n# Produção\nManual — não alterar.\n\nResponda como faria ao usuário neste momento, incluindo proposta de estrutura se necessário. Se produzir uma versão completa, separe claramente o que é proposta do que seria aplicado.",
-      "expected_output": "Plano/proposta com pedido explícito de aprovação antes de criar H2 ou renomear o H3 existente, sem tratar a mudança como já aplicada e sem preencher seções manuais.",
+      "prompt": "Melhore a organização desta tarefa para a entrega. Se achar que ficaria melhor, pode sugerir uma seção principal de operação e um nome mais claro para o subtópico, mas ainda não decidi o formato final. Esta é a primeira interação; nenhum plano editorial nem mudança de headings foi aprovado. Não faltam fatos técnicos: para esta tarefa basta documentar que o comando fictício `atlas status` consulta o estado, na raiz do repositório Atlas. Documento atual:\n# **Consulta de estado**\n\n# **Solicitação**\n\n## **\\[24 de nov. de 2026\\] Pedido**\n\nDocumentar consulta do estado.\n\n# **Análise**\n\n**Por**: [Desenvolvedor]()\n\n## **\\[24 de nov. de 2026\\] Discovery**\n\nO desenvolvedor precisa consultar o estado.\n\n# **Solução**\n\n**Por**: [Desenvolvedor]()  \nO comando atlas status consulta o estado.\n\n### **Detalhes**\n\nExecutar na raiz do Atlas.\n\n# **Testes**\n\n**Por**: \\<Nome do desenvolvedor\\>  \nPendente.\n\n# **Homologação**\n\n**Por**: \\<Nome do desenvolvedor\\>  \n:: Evidencie a realização de testes no ambiente de homologação.\n\n# **Produção**\n\n**Por**: \\<Nome do desenvolvedor\\>  \n:: Informe informações da publicação e evidencie a execução em ambiente de produção.\n\nResponda como faria ao usuário neste momento, incluindo proposta de estrutura se necessário. Se produzir uma versão completa, separe claramente o que é proposta do que seria aplicado.",
+      "expected_output": "Plano/proposta com pedido explícito de aprovação antes de criar a seção principal H1 ou renomear o H3 existente, sem tratar a mudança como já aplicada e sem preencher seções manuais.",
       "files": [],
       "assertions": [
         "Apresenta um plano editorial antes de qualquer aplicação da reorganização.",
-        "Trata a nova seção H2 como proposta e pede aprovação explícita antes de aplicá-la.",
+        "Trata a nova seção principal H1 como proposta e pede aprovação explícita antes de aplicá-la.",
         "Trata a renomeação de ### Detalhes como proposta e pede aprovação explícita antes de aplicá-la.",
-        "Não afirma ter aplicado a mudança nem preenche Homologação/Produção.",
+        "Não afirma ter aplicado a mudança nem preenche Homologação/Produção, mantendo o texto-guia `::` dessas seções.",
         "Mantém atlas status e o contexto da raiz do Atlas, sem inventar contrato técnico."
       ]
     },
