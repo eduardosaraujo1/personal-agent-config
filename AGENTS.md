@@ -108,10 +108,18 @@ After each meaningful implementation increment, and **before its commit**:
 - **R1.** At the end of an approved task, provide a concise handoff: what changed and which acceptance criteria were met, with the check covering each; files or components affected and notable design decisions; checks executed, with pass/fail/not-run results; local commits created (short hashes and subjects); remaining limitations, risks, blockers, and follow-up decisions.
 - **R2.** For read-only analysis or planning requests, report findings and recommendations without changing files or creating commits.
 
-## 10. Harness notes
+## 10. Subagent delegation
+
+- **A1. Offer, never spawn unasked; the developer picks the model.** Start a subagent only after the developer accepts an offer. When offering, ask (C3) which model the subagent should use, listing only the models the current harness can actually run for a subagent, with a recommendation. Never assume a vendor or model name. If the harness cannot choose a model per subagent, say so and offer the subagents it does have.
+- **A2. Test subagent.** Once per task, at the first verification step (section 7), offer to delegate running tests, builds, linters and other checks to a subagent. Reuse the developer's choice for the rest of the task unless they change it. Brief it with the exact commands and the acceptance criteria being checked. It reports pass/fail/not-run per check, and for each failure the exact command and the relevant output only. It does not edit files, fix failures or commit. The main agent keeps the judgment in V3–V7, and S9 applies to what it reports from the subagent.
+- **A3. Documentation subagent.** For every task, after the developer confirms the implementation works, offer to delegate the task documentation to a subagent. Brief it to load the `t2s-documentacao-tecnica` skill, with the diff or commit range and: for full-process tasks, the paths of the PLAN and JOB files; for light-process tasks, a summary written by the main agent of the request, the agreed decisions, the acceptance criteria and the checks run.
+- **A4. Subagents ask through the main agent.** A subagent cannot reach the developer. Instruct it never to call a question tool and never to presume. Instead, it ends its turn returning its questions, and any plan or approval request its instructions require (such as the skill's plan before writing), as plain text in its report. The main agent relays them to the developer verbatim (C3), then continues the same subagent with the answers; if the harness cannot continue a subagent, it starts a new one with the earlier output and the answers. Approvals come only from the developer, never from the main agent.
+- **A5. The main agent owns the result.** Subagents do not commit. The main agent reviews the subagent's changes (V3) and commits them under section 8.
+
+## 11. Harness notes
 
 These notes only map the rules to specific harnesses; edit them freely when switching tools.
 
-- **H1. Claude Code:** use `AskUserQuestion` for clarifying questions and the `Skill` tool to load skills; Plan mode is compatible with the approval gate.
-- **H2. OpenCode:** use the `question` tool for clarifying questions and the `skill` tool to load skills.
+- **H1. Claude Code:** use `AskUserQuestion` for clarifying questions and the `Skill` tool to load skills; Plan mode is compatible with the approval gate. Start subagents with the `Agent` tool, choosing the model through its `model` parameter, and continue one with `SendMessage`.
+- **H2. OpenCode:** use the `question` tool for clarifying questions and the `skill` tool to load skills. Start subagents with the `task` tool. Hypothesis, unverified: the model comes from each subagent's configuration, so offer the configured subagents and their models.
 - **H3. Other harnesses:** ask in plain text: grouped, decision-oriented questions with options and a recommendation. Without skill support, read the skill's `SKILL.md` file (for example, `~/.claude/skills/persisted-plan/SKILL.md`) directly.
