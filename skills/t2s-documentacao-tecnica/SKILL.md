@@ -1,71 +1,60 @@
 ---
 name: t2s-documentacao-tecnica
-description: Cria, revisa e atualiza documentação de tarefas T2S em Markdown, com Análise, Solução e evidências de Testes. Use quando o usuário pedir para documentar uma tarefa ou entrega, atualizar Tarefa-*.md, preparar o texto de uma tarefa para Google Docs ou seguir o padrão da Tarefa-43648 (formato Google Docs), mesmo sem citar esta skill. Preserva a estrutura aprovada e as seções manuais. Não se aplica à criação isolada de README, how-tos, guias, referências, planos internos ou à publicação no Google Docs.
+description: Create, review, and update T2S task delivery documentation in Markdown with Analysis, Solution, and Test evidence (documentação de tarefas, Tarefa-*.md, Análise, Solução, Testes, Homologação, Produção, Google Docs, padrão da Tarefa-43648). Use whenever the user asks to document a task or delivery, update a Tarefa file, or prepare task text for Google Docs, even without naming this skill. Preserves approved heading structure and manual sections. Does not apply to standalone READMEs, how-tos, guides, references, internal plans, or publishing directly to Google Docs.
 ---
 
-# Documentação de tarefas T2S
+# T2S Task Documentation Workflow
 
-Produza documentação de entrega útil para outros desenvolvedores: o que era necessário, como a solução atende à necessidade e quais evidências realmente existem. O texto deve continuar compreensível quando copiado para o Google Docs, sem acesso ao chat ou ao workspace de origem.
+Produce delivery documentation useful to other developers: what was required, how the solution satisfies it, and what evidence actually exists. The resulting text must remain self-contained when copied into Google Docs, without access to the chat or the origin workspace.
 
-Leia `references/padrao-tarefa.md` para as responsabilidades das seções e exemplos. O padrão é editorial: nomes de projetos, tecnologia, versões, portas e comandos dependem da tarefa atual.
+**Output language rule:** Generate the final document strictly in **Portuguese**, following the exact structure, headers, formatting conventions, tone, and style rules defined in `references/padrao-tarefa.md`. Read `references/padrao-tarefa.md` before writing. The standard is editorial: project names, stack, versions, ports, and commands always come from the current task.
 
-## 1. Inspecionar e planejar
+## 1. Inspect and Plan
 
-1. Siga as instruções globais e do repositório, inclusive o AGENTS.md e seus gates de aprovação. Esta skill acrescenta preferências documentais, não substitui essas instruções nem concede permissão para commits, publicação ou ações externas.
-2. Inspecione o estado do Git, o documento existente e somente as fontes pertinentes: solicitação, critérios confirmados, READMEs, contratos, código/configuração e evidências. Preserve trabalho preexistente; pergunte se houver sobreposição.
-3. Identifique a finalidade, o público, o destino e as seções manuais. Não peça novamente dados já fornecidos. Consulte registros antigos como contexto, sem tratá-los como contrato técnico atual.
-4. Apresente o plano antes de escrever, no nível exigido pelas instruções aplicáveis. Inclua seções e subtópicos envolvidos, fontes a conferir, arquivos e verificações. Separe alterações editoriais de mudanças estruturais que precisam de aprovação.
-5. Faça perguntas direcionadas quando faltar uma decisão material. Ao reconstruir a Análise a partir da implementação, identifique requisitos inferidos como hipóteses e peça confirmação quando afetarem o significado da entrega; comportamento existente não prova intenção de negócio.
+1. Follow global and repository instructions (including `AGENTS.md` and its approval gates) when present. This skill adds documentation preferences; it never overrides repository rules or grants permission to commit, publish, or execute external actions.
+2. Inspect Git status, the existing task document, and only pertinent sources (request, confirmed criteria, READMEs, contracts, code/config, and evidence). Preserve pre-existing work; ask before touching overlapping changes.
+3. Identify purpose, audience, destination, and manual sections. Do not re-ask information already provided. Consult old records as context, never as current technical contract.
+4. Present a plan before writing, at the level required by applicable instructions. List the sections/subtopics involved, sources to verify, target files, and planned checks. Explicitly separate editorial updates from structural changes that require approval.
+5. Ask targeted questions when a material decision is missing. When reconstructing `Análise` from implementation, label inferred requirements as hypotheses and ask for confirmation when they affect delivery meaning—existing code behavior does not prove business intent.
 
-## 2. Preservar a estrutura aprovada
+## 2. Preserve Approved Structure
 
-A hierarquia representa decisões do desenvolvedor e frequentemente o formato de publicação. Não a reorganize apenas por preferência editorial.
+The heading hierarchy reflects developer decisions and often the publication format. Never reorganize headings for editorial preference, and never simulate a main section using bold text or H3 to bypass approval.
 
-| Operação | Tratamento |
-| --- | --- |
-| Criar, excluir, renomear, mover ou mudar o nível de **H1** | Apresente a mudança exata e aguarde aprovação explícita antes de aplicá-la. |
-| Criar entradas H2 datadas ou H2 de casos de teste dentro de um H1 existente | Pode fazer sem aprovação adicional quando previsto no plano. Renomear ou excluir um H2 existente continua exigindo aprovação, como qualquer heading existente. |
-| Renomear qualquer heading existente, inclusive H3+ | Peça aprovação explícita. |
-| Criar subtópicos H3+ ou rótulos em negrito dentro de uma seção existente | Pode fazer sem aprovação adicional quando previsto no plano inicial e coerente com a seção mãe. |
-| Outras reorganizações de H3+ | Descreva no plano e siga as aprovações aplicáveis; não altere a estrutura superior nem nomes de headings sem aprovação. |
-| Criar documento novo | Proponha como padrão o esqueleto do formato Google Docs de `references/padrao-tarefa.md` (título, Solicitação, Análise, Solução, Testes, Homologação e Produção, todos H1) e aguarde sua aprovação antes de escrever o documento. |
+- **Explicit approval required:** creating, deleting, moving, or changing the level of any **H1**, or **renaming or deleting any existing heading** (at any level). A generic prompt such as "improve the organization" is not approval for a specific structural change. If the exact change was already authorized, do not ask again. If a structural change arises after the plan, present the revision and wait for approval.
+- **Allowed within an approved plan (no extra approval):** adding dated H2 entries (`Solicitação`/`Análise`), test-case H2s (`Testes`), or H3+/bold labels inside an existing section, provided they are coherent with the parent section.
+- **New documents:** propose the Google Docs H1 skeleton from `references/padrao-tarefa.md` (`Título`, `Solicitação`, `Análise`, `Solução`, `Testes`, `Homologação`, `Produção`) and wait for explicit approval before writing.
 
-Uma solicitação genérica como “melhore a organização” não é aprovação de uma mudança estrutural específica. Se o usuário já autorizou expressamente a mudança exata, não peça a mesma aprovação de novo. Quando a mudança surgir depois do plano, apresente a revisão e aguarde a decisão necessária. Não simule uma seção principal com negrito ou H3 para contornar esse gate.
+Preserve the existing hierarchy of real documents as-is—including older documents that use H2 sections or a merged `Análise e Solução` section (keeping both responsibilities in the content). Do not force missing H1 sections onto another document.
 
-Use a estrutura existente. O formato Google Docs tem título da tarefa, Solicitação, Análise, Solução, Testes, Homologação e Produção, todos como H1; documentos antigos podem ter outra hierarquia, como Solicitação, Análise, Solução e Apêndices em H2. Isso não obriga a acrescentar todas essas seções a outro documento. Análise e Solução podem estar reunidas se essa for a estrutura aprovada, mantendo ambas as responsabilidades no conteúdo.
+For Google Docs exports, follow the exact formatting conventions in `references/padrao-tarefa.md` (bold headings, Markdown escapes, dated H2 entries instead of rewriting prior entries, `**Por**:` lines, `::` guide text, and `![][imageN]` references). Never normalize the Markdown.
 
-No formato Google Docs, preserve o estilo do export: headings em negrito (`# **...**`) e escapes como `\[`, `\]`, `\+`, `\<`, `\>` e `\-`. Não normalize o Markdown. Solicitação e Análise são organizadas em entradas H2 datadas (`## **\[24 de nov. de 2026\] <assunto>**`): um fato novo, como resposta do cliente ou nova decisão, vira uma nova entrada datada, em vez de reescrever a anterior. As convenções completas estão em `references/padrao-tarefa.md`.
+## 3. Section and Evidence Rules
 
-## 3. Escrever o estado da entrega
+- **Solicitação:** preserve original meaning and authorship. Never add reconstructed requirements as if they were part of the original request.
+- **Análise:** state confirmed needs, constraints, interfaces, and acceptance criteria (under `### **Critérios de Aceite**` inside the decision's dated H2). Explain the problem to solve—no investigation diary or retrospective justifications stated as facts.
+- **Solução:** describe the final state, key decisions, behavior, and operational usage needed to understand the delivery. Connect the solution back to `Análise` needs; do not reduce it to a list of changed files.
+- **Testes:** record only available evidence, distinguishing executed tests, static inspection, manual developer confirmation, and pending validation. Respect any explicit request to preserve this section. Follow the test-suite format, concrete `Esperado` values, and evidence/status precision rules in `references/padrao-tarefa.md`. Use the minimum cases needed to cover acceptance criteria; do not add regression cases by default (propose them in the plan). Never mark `Aprovado` by inference.
+- **Homologação & Produção:** preserve existing content verbatim—including placeholders, notes, and `::` guide text—unless explicitly authorized to edit them. Never fill results by inference. In new documents, keep only the manual fields from the approved skeleton.
+- **Images:** preserve existing `![][imageN]` references untouched. For new expected evidence, insert numbered descriptive placeholders per `references/padrao-tarefa.md`. A placeholder is not evidence (`Status` stays `Não executado`).
+- **No agent chronology:** keep plans, checkpoints, implementation attempts, and commits in internal project records, not in the task document. Operational usage procedures may have steps; agent work history does not belong in the delivery doc.
 
-- **Solicitação:** preserve o sentido e a autoria do pedido. Não acrescente requisitos reconstruídos como se fizessem parte da solicitação original.
-- **Análise:** explicite necessidades, restrições, interfaces e critérios de aceite confirmados. Registre os critérios em `### **Critérios de Aceite**`, dentro da entrada H2 que registra a decisão. Explique o problema a resolver, sem diário da investigação nem justificativas retrospectivas apresentadas como fatos.
-- **Solução:** descreva o resultado final, decisões relevantes, funcionamento e uso necessário para compreender a entrega. Conecte a solução às necessidades da Análise. Inclua detalhes operacionais pertinentes; não reduza o texto a uma lista de arquivos alterados.
-- **Testes:** registre somente evidência disponível, distinguindo teste executado, inspeção estática, confirmação manual do desenvolvedor e validação pendente. Respeite qualquer pedido específico de preservar esta seção. Organize a suíte com um H2 por caso de teste, no formato de `references/padrao-tarefa.md`. Use a menor quantidade de casos que cubra os critérios de aceite; não crie casos de regressão por padrão: proponha-os no plano e deixe o desenvolvedor decidir. "Esperado" traz valores concretos sempre que possível (por exemplo, `HOURS = 1`), calculados a partir da regra da Análise. "Resultado" e "Status" seguem a precisão de evidência: `Não executado`, `Executado`, `Aprovado`, `Reprovado` ou `Inspeção estática`. Sem evidência, use "Resultado: -" e "Status: Não executado". Nunca preencha "Aprovado" por inferência.
-- **Linha `**Por**:` e texto-guia `::`:** a linha `**Por**:` fica logo abaixo do H1 de Análise, Solução, Testes, Homologação e Produção; na Análise e na Solução o nome é um link vazio (`[Nome]()`), como vem do Google Docs. Linhas iniciadas por `::` são texto-guia do template: ao preencher uma seção, substitua o texto-guia pelo conteúdo.
-- **Homologação e Produção:** preserve integralmente o conteúdo existente, inclusive placeholders, notas e texto-guia `::`, salvo autorização explícita para alterar essas seções. Não preencha resultados por inferência. Em documento novo, mantenha apenas os campos manuais previstos no esqueleto aprovado, sem inventar evidências.
-- **Apêndices:** use se existentes ou aprovados. Links e anexos complementam, mas não substituem a explicação necessária no corpo.
-- **Imagens:** o export do Google Docs gera imagens como referências sem definição (`![][image3]`), que marcam a posição das imagens para quando o texto voltar ao Drive. Preserve as existentes exatamente como estão: sem alt text, sem renumerar, sem remover e sem criar definições `[imageN]: ...`. Para novas evidências esperadas (prints de tela, arquivos gerados, logs), insira um placeholder no mesmo estilo, `![<alt>][imageN]`, numerado a partir do maior `imageN` já existente no documento (+1), sem reutilizar números. O alt text descreve a tela ou o arquivo, o recorte e os valores que devem aparecer; não use textos genéricos como "print" ou "imagem". Um placeholder não é evidência: o Status do caso continua "Não executado" até que o print real exista.
+## 4. Content, Readability, and Safety
 
-Mantenha planos, checkpoints, tentativas, commits e histórico da implementação nos registros internos definidos pelo projeto. Procedimentos operacionais de uso da entrega podem ter passos; o que não pertence ao documento final é a cronologia do trabalho do agente.
+- Verify claims against current sources before documenting contracts. On discrepancies, report the evidence and ask for the decision rather than silently choosing a business rule.
+- Include prerequisites, configuration, usage modes, access, updates, effects, and limitations only when relevant to the delivery.
+- For commands, state the repository/directory, preconditions, placeholders, and expected effect. Respect the indicated shell syntax and include platform variants only when required; never invent support.
+- Never execute operational commands (deploys, migrations, integrations) merely to write examples.
+- Repository-scoped documentation must be useful to someone who cloned only that repository; make external relations explicit by URL without assuming a parent workspace. For multi-repo tasks, identify the owner and context of each operation.
+- Avoid internal repetition and keep the document self-contained: links complement the text but must not force the reader to open workspace files or chat to understand the solution. Use explicit URLs for external resources when available.
+- **Zero internal workspace leakage:** the reader knows only the delivery repositories/projects. Never mention internal workspace files, planning artifacts, scratch scripts, or internal agent tools; reformulate by information origin as shown in `references/padrao-tarefa.md`.
+- Never expose credentials or sensitive data in text, examples, or evidence.
 
-## 4. Conferir conteúdo e legibilidade
+## 5. Verify and Deliver
 
-- Confira afirmações contra as fontes atuais antes de documentar contratos. Em divergências, relate a evidência e pergunte pela decisão pertinente em vez de escolher silenciosamente uma regra de negócio.
-- Explique pré-requisitos, configuração, modos de uso, acessos, atualização, efeitos e limitações quando fizerem parte da entrega. Não acrescente uma checklist Docker a tarefas de outra natureza.
-- Em comandos, informe repositório/diretório, pré-condições, placeholders e efeito esperado. Respeite a sintaxe do shell indicado. Ofereça variantes de plataforma quando exigidas pelo contexto; não invente suporte.
-- Não execute comandos operacionais apenas para escrever exemplos. Documentar um deploy, uma migração ou uma integração não autoriza executá-los. Use as permissões e o plano aplicáveis.
-- Documentação de um repositório deve ser útil a quem clonou só aquele repositório. Explicite relações externas por URL, sem depender implicitamente de workspace pai. Quando a tarefa abranger vários repositórios, identifique o dono e o contexto de cada operação.
-- Escreva em português técnico direto, com detalhe proporcional à complexidade. Use tabelas para comparações/contratos, listas para requisitos e parágrafos para explicações. Não imponha quantidade de itens ou extensão iguais ao exemplo.
-- Evite repetição dentro do documento. Referências não devem obrigar o leitor a abrir arquivos ou o chat para entender a solução; use URLs explícitas para recursos externos quando disponíveis.
-- Ao escrever Análise ou Solução, considere que o leitor não tem acesso ao workspace, aos scripts nem a ferramentas internas (como `server-tools`); ele conhece apenas os repositórios/projetos da entrega. É proibido mencionar arquivos específicos do workspace de trabalho, como `contexto-inicial`, `PLAN` ou `screenshots`. Reformule pela origem da informação: em vez de "conforme o arquivo `contexto-inicial.md`", escreva "conforme o pedido do cliente"; em vez de "conforme `PLAN.md`", escreva "conforme a análise".
-- Não exponha credenciais nem dados sensíveis em texto, exemplos ou evidências.
-
-## 5. Verificar e entregar
-
-1. Compare o inventário e a ordem de headings antes/depois; confira que qualquer alteração protegida tem aprovação explícita. Revise manualmente a hierarquia, ignorando `#` dentro de blocos de código.
-2. Confira a preservação de Homologação e Produção, de outras partes marcadas como manuais e dos `![][imageN]` existentes.
-3. Confira se a Análise distingue necessidade confirmada de inferência e se a Solução explica como a entrega a atende.
-4. Revise comandos, caminhos, links, termos, versões e coerência com as fontes. Diferencie verificação documental de execução funcional. Build concluído, cópia de artefato ou processo ativo não comprovam homologação.
-5. Revise o diff e cumpra as verificações do plano. Não acrescente afirmações de sucesso sem evidência; informe falhas e verificações não executadas com seu impacto.
-6. No resumo ao desenvolvedor, diga o que foi atualizado, quais fontes e verificações sustentam o conteúdo e quais decisões/evidências faltam. Faça commits somente conforme autorização e política aplicáveis. Não publique nem altere arquivos Google sem pedido e permissões específicos.
+1. Compare the heading inventory and order before and after (ignoring `#` inside code blocks); confirm every protected structural change has explicit approval.
+2. Confirm `Homologação`, `Produção`, other manual sections, and existing `![][imageN]` references are preserved verbatim.
+3. Verify `Análise` distinguishes confirmed needs from inferences, `Solução` addresses `Análise`, no agent chronology or workspace-internal references leaked, and commands, paths, links, terms, and versions match current sources.
+4. Differentiate documentary verification from functional execution: a passing build, copied artifact, or running process does not prove homologation.
+5. Review the diff and run planned checks. Never add unverified success claims; disclose failures and unexecuted checks with their impact.
+6. Summarize for the developer what was updated, which sources and checks back the content, and what decisions or evidence remain. Commit only per applicable authorization/policy, and never publish or modify Google Docs without explicit request and permission.
