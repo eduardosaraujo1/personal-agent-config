@@ -11,7 +11,17 @@ Start here when you come back to the redesign. The full background (evidence, so
 
 ## Open items, in suggested order
 
+### 0. Rethink PLAN-DECISION-JOB separation
+
+Analyze your current workflow to go from a maintenence request into a finished result. Analysis/Grilling, Implementation and **Test cases** should be done by the same agent. However to prevent implementation details from bleeding into the final documentation, a separate agent will document the results. This means the first agent needs to document the analysis (currently that's PLAN.md) and the ... no if there is grilling then old context might get in the way of the implementation. I need to rethink this.
+
+This new workflow means rethinking the PLAN-JOB-DECISIONS architecture and the available skills. 
+
+After this step, the dependencies below may actually change!
+
 ### 1. JOB vs no-JOB for the doc writer
+
+DEPRECATED IF THE REPLAN REMOVES THE PLAN-JOB-DECISIONS ARCHITECTURE!
 
 A3 currently passes JOB because there was no time to test without it. Run the test on 2–3 finished features, including one that spanned a pivot:
 
