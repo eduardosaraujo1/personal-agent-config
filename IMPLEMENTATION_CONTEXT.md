@@ -2,6 +2,8 @@ TODO: Ask an agent to implement this output, grilling you on details and asking 
 
 Do not be afraid to delete files inside this repo, anything context you need will still be accessible from the main branch or from another worktree.
 
+I'm 90% sure you gotta rewrite AGENTS.md to remove the PLAN-JOB-DECISIONS structure. I have had a great experience using the scope definer, implementer and test-assistant prompts.
+
 # Gold output: redesigning the agent workflow in personal-agent-config
 
 Reading guide: this file lists only the facts that affect the redesign. Dropped ideas, corrections and the history behind each decision were removed. The labels below separate **Decided** (stated by the developer), **Evidence** (seen in files or experiments), **Constraint** (an existing rule that must still hold) and **Open** (needs the developer's decision, so grill on these).
