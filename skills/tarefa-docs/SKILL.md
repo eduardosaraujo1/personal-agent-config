@@ -1,5 +1,5 @@
 ---
-name: t2s-documentacao-tecnica
+name: tarefa-docs
 description: Create, review, and update T2S task delivery documentation in Markdown with Analysis, Solution, and Test evidence (documentação de tarefas, Tarefa-*.md, Análise, Solução, Testes, Homologação, Produção, Google Docs, padrão da Tarefa-43648). Use whenever the user asks to document a task or delivery, update a Tarefa file, or prepare task text for Google Docs, even without naming this skill. Preserves approved heading structure and manual sections. Does not apply to standalone READMEs, how-tos, guides, references, internal plans, or publishing directly to Google Docs.
 ---
 
@@ -23,6 +23,7 @@ The heading hierarchy reflects developer decisions and often the publication for
 
 - **Explicit approval required:** creating, deleting, moving, or changing the level of any **H1**, or **renaming or deleting any existing heading** (at any level). A generic prompt such as "improve the organization" is not approval for a specific structural change. If the exact change was already authorized, do not ask again. If a structural change arises after the plan, present the revision and wait for approval.
 - **Allowed within an approved plan (no extra approval):** adding dated H2 entries (`Solicitação`/`Análise`), test-case H2s (`Testes`), or H3+/bold labels inside an existing section, provided they are coherent with the parent section.
+- **Dated entries and collapsing:** append dated H2 entries by default for new pivots or sessions; minor same-session clarifications may amend the current entry in place. Whenever the developer explicitly asks to collapse dated entries, merge them cleanly into a single current entry without pushing back on the protected-heading rule.
 - **New documents:** propose the Google Docs H1 skeleton from `references/padrao-tarefa.md` (`Título`, `Solicitação`, `Análise`, `Solução`, `Testes`, `Homologação`, `Produção`) and wait for explicit approval before writing.
 
 Preserve the existing hierarchy of real documents as-is—including older documents that use H2 sections or a merged `Análise e Solução` section (keeping both responsibilities in the content). Do not force missing H1 sections onto another document.
@@ -34,10 +35,10 @@ For Google Docs exports, follow the exact formatting conventions in `references/
 - **Solicitação:** preserve original meaning and authorship. Never add reconstructed requirements as if they were part of the original request.
 - **Análise:** state confirmed needs, constraints, interfaces, and acceptance criteria (under `### **Critérios de Aceite**` inside the decision's dated H2). Explain the problem to solve—no investigation diary or retrospective justifications stated as facts.
 - **Solução:** describe the final state, key decisions, behavior, and operational usage needed to understand the delivery. Connect the solution back to `Análise` needs; do not reduce it to a list of changed files.
-- **Testes:** record only available evidence, distinguishing executed tests, static inspection, manual developer confirmation, and pending validation. Respect any explicit request to preserve this section. Follow the test-suite format, concrete `Esperado` values, and evidence/status precision rules in `references/padrao-tarefa.md`. Use the minimum cases needed to cover acceptance criteria; do not add regression cases by default (propose them in the plan). Never mark `Aprovado` by inference.
+- **Testes:** record only available evidence, distinguishing executed tests, static inspection, manual developer confirmation, and pending validation. Respect any explicit request to preserve this section. Summarize automated checks in a paragraph right after `# Testes`, and place manual visual/behavioral checks under `## Caso de Teste` headings (each `Caso de Teste` must include a screenshot placeholder `![alt][imageN]`). Follow the test-suite format, concrete `Esperado` values, and evidence/status precision rules in `references/padrao-tarefa.md`. Use the minimum cases needed to cover acceptance criteria; do not add regression cases by default (propose them in the plan). Never mark `Aprovado` by inference.
 - **Homologação & Produção:** preserve existing content verbatim—including placeholders, notes, and `::` guide text—unless explicitly authorized to edit them. Never fill results by inference. In new documents, keep only the manual fields from the approved skeleton.
 - **Images:** preserve existing `![][imageN]` references untouched. For new expected evidence, insert numbered descriptive placeholders per `references/padrao-tarefa.md`. A placeholder is not evidence (`Status` stays `Não executado`).
-- **No agent chronology:** keep plans, checkpoints, implementation attempts, and commits in internal project records, not in the task document. Operational usage procedures may have steps; agent work history does not belong in the delivery doc.
+- **No agent chronology:** the task document holds the agreed plan and acceptance criteria in `Análise`, not agent work history. Keep checkpoints, discarded implementation attempts, and commit logs out of the delivery doc. Operational usage procedures may have steps; agent work history does not belong in the delivery doc.
 
 ## 4. Content, Readability, and Safety
 
