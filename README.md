@@ -40,6 +40,6 @@ For small, local, unambiguous tasks, use a single session to inspect, plan brief
 
 ## Next steps
 
-- Revise `AGENTS.md` contents: check which rules belong in skills or role personas instead of global instructions.
 - Evaluate ASD-STE100 writing style for `AGENTS.md`, `agents/*.md`, and `Tarefa-*.md` documents.
 - Revise the repository structure so applying updates to the local machine works with `git pull` (include syncing `~/.claude/CLAUDE.md` and verifying the OpenCode `task` model behavior in `AGENTS.md` H2).
+- Revise `AGENTS.md` contents: check which rules belong in skills or role personas instead of global instructions.

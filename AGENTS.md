@@ -57,7 +57,7 @@ Choose the process level from how much of the intended behavior is undetermined 
   1. `agents/scope-definer.md` — clarifies requirements (`grilling`) and writes `Análise` (`tarefa-docs`).
   2. `agents/implementer.md` — implements from `Análise`, runs technical tests, commits locally, updates `Solução`, and writes initial `Testes` cases.
   3. `agents/test-assistant.md` — runs fast automated checks, assists manual verification (`hitl-testing`), and records verified results in `Testes`.
-  Fresh sessions per role are the default to keep context clean, but each role uses a soft stop so the developer can continue in the same session when practical. Resuming midway relies on `Tarefa-*.md` plus Git state (`git status`, `git log`, `git diff`).
+     Fresh sessions per role are the default to keep context clean, but each role uses a soft stop so the developer can continue in the same session when practical. Resuming midway relies on `Tarefa-*.md` plus Git state (`git status`, `git log`, `git diff`).
 - **L3. State the level.** Put the chosen level and a one-line reason at the top of the plan so the developer can raise or lower it.
 
 ## 5. The plan
@@ -121,4 +121,4 @@ These notes map rules to specific harnesses; edit them freely when switching too
 
 - **H1. Claude Code:** use `AskUserQuestion` for clarifying questions and the `Skill` tool to load skills; Plan mode is compatible with the approval gate. Start subagents with the `Agent` tool (choosing `model`) and continue with `SendMessage`.
 - **H2. OpenCode:** use the `question` tool for clarifying questions and the `skill` tool to load skills. Start subagents with the `task` tool. Hypothesis, unverified: the model comes from each subagent's configuration.
-- **H3. Other harnesses:** ask in plain text with grouped, decision-oriented questions, options, and a recommendation. Without skill support, read the skill's `SKILL.md` (e.g., `skills/tarefa-docs/SKILL.md`) or role prompt (`agents/*.md`) directly.
+- **H3. Other harnesses:** check if an equivalent of the question tool exists. If not, ask in plain text with grouped, decision-oriented questions, options, and a recommendation. Without skill support, read the skill's `SKILL.md` (e.g., `skills/tarefa-docs/SKILL.md`) or role prompt (`agents/*.md`) directly.
