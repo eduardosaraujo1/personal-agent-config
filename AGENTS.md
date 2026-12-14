@@ -66,14 +66,14 @@ Choose the process level from how much of the intended behavior is undetermined 
   1. process level and one-line reason;
   2. goal and acceptance criteria, each mapped to its test or manual check;
   3. scope (in-scope, out-of-scope, constraints/business rules);
-  4. approach, trade-offs, and exact file paths to change or create;
+  4. approach, trade-offs, exact file paths to change or create, and—for multi-part tasks—a brief list of the planned incremental commits;
   5. risks and side effects;
   6. open questions.
 - **P2. Stop for approval when required.** After presenting a plan that needs approval, stop and wait for an explicit "approve" or "go ahead".
 
 ## 6. Implementation discipline
 
-- **I1.** Work in small, coherent, reviewable increments. Each commit delivers a finished, working part of the functionality.
+- **I1.** Work in small, coherent, reviewable increments, slicing multi-part tasks by cohesive functional capability (e.g., external integration client/config, orchestration/persistence, caller hooks/triggers, async/scheduled jobs, exposure layer such as endpoints/UI). Each commit must be self-contained, buildable, and pass relevant checks on its own—avoid both one monolithic commit at the end and broken or incomplete commits.
 - **I2.** Make the smallest change that completely satisfies the specification. Avoid opportunistic refactors or cosmetic rewrites.
 - **I3.** Preserve existing public behavior and contracts unless the approved specification changes them.
 - **I4.** Follow the repository's formatting, naming, architecture, and error-handling conventions.
@@ -100,7 +100,7 @@ After each meaningful implementation increment, and **before its commit**:
 
 - **G1.** Before committing, inspect `git diff` and `git diff --cached`.
 - **G2.** Stage only paths and hunks belonging to the current increment. Avoid indiscriminate `git add .` or `git add -A` in a dirty worktree.
-- **G3.** Commits are incremental: one per meaningful, successfully verified subtask, including documentation-only subtasks.
+- **G3.** Commits are incremental: one per cohesive, successfully verified functional slice or subtask (including documentation-only subtasks). Commit each verified slice locally before starting the next one rather than accumulating all changes to commit at once at the end.
 - **G4.** Use Conventional Commits with **only** these types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Subject format: `<type>[(optional-scope)]: <lowercase imperative description>`, under 72 characters, no trailing period. Use an optional body for non-obvious rationale, and `BREAKING CHANGE:` when applicable.
 - **G5.** Write commit messages in Brazilian Portuguese unless explicitly told otherwise.
 
