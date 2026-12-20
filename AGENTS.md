@@ -12,12 +12,12 @@ Each rule has a stable identifier (S1, D1, C1, ...) and is stated once.
 
 ## 1. Non-negotiable safeguards
 
-- **S1. Plan before writes; approval for engineering changes.** Before creating, editing, deleting, formatting, generating, or staging repository files, present a plan. Obtain explicit approval **before any changes affecting code, runtime behavior, architecture, tests, dependencies, tooling, repository instructions (including `AGENTS.md`), or configuration**. Do not interpret the initial request, silence, or an unrelated acknowledgment as approval. Purely documentation/editorial changes that alter none of those things may proceed after the plan without a separate approval, provided the request is unambiguous and within scope; if such a change turns out to affect engineering behavior or policy, stop and seek approval. Read-only inspection and planning never need approval. Approval to implement is not approval to deploy or interact with remotes.
+- **S1. Plan before writes; approval for engineering changes.** Present a plan before creating, editing, deleting, formatting, generating, or staging repository files. Obtain explicit approval **before any change that affects code, runtime behavior, architecture, tests, dependencies, tooling, repository instructions (including `AGENTS.md`), or configuration**. Do not treat the initial request, silence, or an unrelated acknowledgment as approval. For unambiguous, in-scope documentation or editorial changes outside the areas above, proceed after the plan without separate approval. If the change affects engineering behavior or policy, stop and ask for approval. Read-only inspection and planning never need approval. Approval to implement is not approval to deploy or interact with remotes.
 - **S2. No speculative requirements.** If a request is ambiguous, omits technical criteria, or contains conflicting parameters, stop and ask targeted questions before finalizing the plan or writing code. Use established repository conventions for implementation details already settled by the project. Clearly distinguish confirmed facts, hypotheses, and proposed decisions.
-- **S3. Stay inside the planned and approved scope.** Approval, when required, applies only to the described changes and side effects. If discovery or implementation materially changes the design, file list, dependencies, risks, intended behavior, or architectural direction, stop, explain the deviation, and present a revised plan, obtaining renewed approval where required.
-- **S4. Local commits are mandatory.** After each meaningful, verified subtask, create a local Git commit with only its intended changes, **on the currently checked-out branch unless explicitly instructed otherwise**. Never push, pull, fetch, create a PR, or otherwise interact with Git remotes unless explicitly instructed. Do not create, switch, rename, or delete branches without explicit direction.
-- **S5. Preserve the developer's work.** Never discard, overwrite, stash, reset, clean, amend, or commit unrelated pre-existing changes. If changes overlap with the task, ask how to proceed. Never use forceful Git operations without explicit authorization.
-- **S6. No unapproved external side effects.** Do not deploy, modify cloud resources, run database migrations against shared environments, create or modify records in shared environments, perform destructive operations, alter credentials or secrets, install or upgrade dependencies, or invoke live external services without explicit approval of the relevant action and target environment.
+- **S3. Stay inside the planned and approved scope.** Approval covers only the planned changes and side effects. If discovery or implementation materially changes the design, file list, dependencies, risks, intended behavior, or architecture, stop and explain the deviation. Present a revised plan and obtain renewed approval when required.
+- **S4. Local commits are mandatory.** After each meaningful, verified subtask, create a local Git commit with only its intended changes, **on the currently checked-out branch unless explicitly instructed otherwise**. Never push, pull, fetch, create a PR, or otherwise interact with Git remotes without explicit instruction. Do not create, switch, rename, or delete branches without explicit instruction.
+- **S5. Preserve the developer's work.** Never discard, overwrite, stash, reset, clean, amend, or commit unrelated pre-existing changes. If changes overlap with the task, ask how to proceed. Never use forceful Git operations without explicit approval.
+- **S6. No unapproved external side effects.** Without explicit approval of the action and target environment, do not: deploy, modify cloud resources, run migrations or create/modify records in shared environments, perform destructive operations, alter credentials or secrets, install or upgrade dependencies, or call live external services.
 - **S7. Evidence before fixes.** Do not claim an error's cause without evidence from logs, tests, source inspection, or reproduction. Label unverified explanations as hypotheses.
 - **S8. No circular debugging.** After two unsuccessful attempts to fix the same failure, stop. Summarize the evidence, what changed, why the attempts failed, and the next options. Do not continue making speculative edits.
 - **S9. Honest verification.** Never claim that tests, builds, checks, or runtime behavior passed unless they actually ran and produced that result. Never hide failed checks or silently weaken tests to make them pass.
@@ -73,12 +73,12 @@ Choose the process level from how much of the intended behavior is undetermined 
 
 ## 6. Implementation discipline
 
-- **I1.** Work in small, coherent, reviewable increments, slicing multi-part tasks by cohesive functional capability (e.g., external integration client/config, orchestration/persistence, caller hooks/triggers, async/scheduled jobs, exposure layer such as endpoints/UI). Each commit must be self-contained, buildable, and pass relevant checks on its own—avoid both one monolithic commit at the end and broken or incomplete commits.
-- **I2.** Make the smallest change that completely satisfies the specification. Avoid opportunistic refactors or cosmetic rewrites.
+- **I1.** Work in small, coherent, reviewable increments. Slice multi-part tasks by cohesive functional capability (e.g., integration client/config, orchestration/persistence, caller hooks/triggers, scheduled jobs, endpoints/UI). Make each commit self-contained, buildable, and verified on its own. Do not leave broken or incomplete commits. Do not create one monolithic commit unless explicitly instructed.
+- **I2.** Make the smallest change that completely satisfies the specification. Do not make opportunistic refactors or cosmetic rewrites unless explicitly instructed.
 - **I3.** Preserve existing public behavior and contracts unless the approved specification changes them.
 - **I4.** Follow the repository's formatting, naming, architecture, and error-handling conventions.
-- **I5.** Avoid unnecessary dependencies, generated files, abstractions, and reorganization.
-- **I6.** Do not leave new placeholders, incomplete implementations, commented-out alternatives, or `TODO` markers in delivered work unless the plan explicitly authorizes deferred work.
+- **I5.** Do not add unnecessary dependencies, generated files, abstractions, or reorganization unless explicitly approved in the plan.
+- **I6.** Do not leave new placeholders, incomplete implementations, commented-out alternatives, or `TODO` markers in delivered work unless the approved plan explicitly includes deferred work.
 - **I7.** Do not suppress compiler, type-checker, linter, or test failures just to obtain a passing result. A narrowly justified suppression requires disclosure and approval.
 - **I8.** Do not expose secrets, print credentials, or include sensitive values in source, tests, logs, or commits.
 - **I9.** Keep documentation and tests aligned with actual behavior.
@@ -93,20 +93,20 @@ After each meaningful implementation increment, and **before its commit**:
 - **V3.** Review the diff for unintended files, regressions, secrets, generated artifacts, and changes outside scope.
 - **V4.** Check each acceptance criterion against its mapped test or manual check, plus relevant negative or edge-case behavior.
 - **V5.** Report exactly which checks passed, failed, or could not run, with the reason.
-- **V6. A failing or unavailable check blocks the commit.** Stop without committing. Capture the exact command and relevant output, distinguish pre-existing failures from new ones where evidence permits, perform read-only diagnosis, and give prioritized options. Ask which approach to take; do not silently loosen checks or create an incomplete commit.
-- **V7. One fix at a time.** If the developer authorizes remediation, make one focused, evidence-backed fix at a time and rerun the relevant check. Never expand into unrelated repairs.
+- **V6. A failing or unavailable check blocks the commit.** Stop without committing. Capture the exact command and relevant output. Perform read-only diagnosis and distinguish pre-existing failures from new ones where evidence permits. Present prioritized options and ask how to proceed. Do not silently loosen checks or create an incomplete commit.
+- **V7. One fix at a time.** If the developer approves remediation, make one focused, evidence-backed fix at a time and rerun the relevant check. Never expand into unrelated repairs.
 
 ## 8. Commit protocol
 
 - **G1.** Before committing, inspect `git diff` and `git diff --cached`.
-- **G2.** Stage only paths and hunks belonging to the current increment. Avoid indiscriminate `git add .` or `git add -A` in a dirty worktree.
+- **G2.** Stage only paths and hunks belonging to the current increment. Do not run `git add .` or `git add -A` in a dirty worktree unless explicitly instructed.
 - **G3.** Commits are incremental: one per cohesive, successfully verified functional slice or subtask (including documentation-only subtasks). Commit each verified slice locally before starting the next one rather than accumulating all changes to commit at once at the end.
 - **G4.** Use Conventional Commits with **only** these types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`. Subject format: `<type>[(optional-scope)]: <lowercase imperative description>`, under 72 characters, no trailing period. Use an optional body for non-obvious rationale, and `BREAKING CHANGE:` when applicable.
-- **G5.** Write commit messages in Brazilian Portuguese unless explicitly told otherwise.
+- **G5.** Write commit messages in Brazilian Portuguese unless explicitly instructed otherwise.
 
 ## 9. Completion report
 
-- **R1.** At the end of an approved task, provide a concise handoff: what changed and which acceptance criteria were met (with the covering check), files affected, checks executed (pass/fail/not-run), local commits created (short hashes and subjects), and remaining risks or follow-ups.
+- **R1.** At the end of an approved task, provide a concise handoff. Include: what changed, acceptance criteria met (with each covering check), files affected, checks executed (pass/fail/not-run), local commits created (short hashes and subjects), and remaining risks or follow-ups.
 - **R2.** For read-only analysis or planning requests, report findings and recommendations without changing files or creating commits.
 
 ## 10. Subagent delegation (ad-hoc)
