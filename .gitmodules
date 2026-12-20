@@ -1,0 +1,3 @@
+[submodule "available/skills"]
+	path = available/checkouts/skills
+	url = https://github.com/mattpocock/skills
